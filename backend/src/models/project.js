@@ -53,6 +53,12 @@ const projectSchema = new mongoose.Schema(
       required: true,
       trim: true,
     },
+    category: {
+      type: String,
+      enum: ["personal", "client"],
+      default: "personal",
+      required: true,
+    },
     type: {
       type: projectTypeSchema,
       required: true,

@@ -11,9 +11,15 @@ const PROJECT_TYPES = [
   "Other",
 ];
 
+const PROJECT_CATEGORIES = {
+  personal: "Personal Projects",
+  client: "Client Work",
+};
+
 const emptyForm = {
   title: "",
   description: "",
+  category: "personal",
   type: {
     name: "Full Stack",
     icon: "Layers",
@@ -48,6 +54,7 @@ function ProjectForm({ initialProject, onCancel, onSave, isSaving, saveError, })
     return {
       title: initialProject.title || "",
       description: initialProject.description || "",
+      category: initialProject.category ?? "personal",
       type: {
         name: initialProject.type?.name || "Full Stack",
         icon: initialProject.type?.icon || "Layers",
@@ -176,6 +183,7 @@ function ProjectForm({ initialProject, onCancel, onSave, isSaving, saveError, })
     const payload = {
       title: form.title.trim(),
       description: form.description.trim(),
+      category: form.category,
       type: {
         name: form.type.name,
         icon: form.type.icon.trim(),
@@ -192,6 +200,7 @@ function ProjectForm({ initialProject, onCancel, onSave, isSaving, saveError, })
 
       formData.append("title", payload.title);
       formData.append("description", payload.description);
+      formData.append("category", payload.category);
       formData.append("type", JSON.stringify(payload.type));
       formData.append("techStack", JSON.stringify(payload.techStack));
       formData.append("liveUrl", payload.liveUrl);
@@ -242,6 +251,21 @@ function ProjectForm({ initialProject, onCancel, onSave, isSaving, saveError, })
           placeholder="Describe what the project does..."
           required
         />
+      </div>
+
+      <div>
+        <label htmlFor="project-category" className={labelClass}>Project category *</label>
+        <select
+          id="project-category"
+          className={inputClass}
+          value={form.category}
+          onChange={(event) => updateField("category", event.target.value)}
+          required
+        >
+          {Object.entries(PROJECT_CATEGORIES).map(([value, label]) => (
+            <option key={value} value={value}>{label}</option>
+          ))}
+        </select>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
@@ -606,6 +630,7 @@ export default function ProjectsAdmin() {
                 <thead className="bg-zinc-900 text-zinc-400">
                   <tr>
                     <th className="px-4 py-3 font-medium">Project</th>
+                    <th className="px-4 py-3 font-medium">Category</th>
                     <th className="px-4 py-3 font-medium">Type</th>
                     <th className="px-4 py-3 font-medium">Featured</th>
                     <th className="px-4 py-3 font-medium">Order</th>
@@ -628,6 +653,10 @@ export default function ProjectsAdmin() {
                         <p className="mt-1 max-w-xs truncate text-xs text-zinc-500">
                           {project.description}
                         </p>
+                      </td>
+
+                      <td className="whitespace-nowrap px-4 py-4 text-zinc-300">
+                        {PROJECT_CATEGORIES[project.category ?? "personal"]}
                       </td>
 
                       <td className="px-4 py-4 text-zinc-300">

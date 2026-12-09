@@ -10,6 +10,7 @@ import {
 const allowedFields = [
   "title",
   "description",
+  "category",
   "type",
   "techStack",
   "image",
