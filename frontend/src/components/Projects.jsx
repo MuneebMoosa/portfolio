@@ -106,7 +106,7 @@ const Projects = () => {
         focused on solving real-world problems and continuous learning.
       </p>
 
-      <div className="relative mx-auto mt-8 w-full max-w-xs rounded-full border border-[#28313d] bg-[#111114] p-1 font-kosugi">
+      <div className="relative mx-auto mt-8 w-full max-w-56 rounded-full border border-[#28313d] bg-[#111114] p-1 font-kosugi md:max-w-xs">
         <input
           type="range"
           min="0"
@@ -117,14 +117,14 @@ const Projects = () => {
           aria-valuetext={isClientWork ? "Client Work" : "Personal Projects"}
           aria-controls="project-results"
           onChange={(event) => setCategory(event.target.value === "1" ? "client" : "personal")}
-          className="peer absolute inset-1 z-10 m-0 h-[calc(100%-0.5rem)] w-[calc(100%-0.5rem)] cursor-pointer touch-pan-y appearance-none opacity-0 [&::-webkit-slider-thumb]:h-11 [&::-webkit-slider-thumb]:w-1/2 [&::-webkit-slider-thumb]:appearance-none [&::-moz-range-thumb]:h-11 [&::-moz-range-thumb]:w-1/2"
+          className="peer absolute inset-x-1 top-1/2 z-10 m-0 h-[calc(100%-0.5rem)] min-h-11 w-[calc(100%-0.5rem)] -translate-y-1/2 cursor-pointer touch-pan-y appearance-none opacity-0 [&::-webkit-slider-thumb]:h-11 [&::-webkit-slider-thumb]:w-1/2 [&::-webkit-slider-thumb]:appearance-none [&::-moz-range-thumb]:h-11 [&::-moz-range-thumb]:w-1/2"
         />
-        <div aria-hidden="true" className="relative grid grid-cols-2 rounded-full text-sm peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-[#D4B783]">
+        <div aria-hidden="true" className="relative grid min-h-7 grid-cols-2 rounded-full text-xs peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-[#D4B783] md:min-h-11 md:text-sm">
           <span className={`absolute inset-y-0 left-0 w-1/2 rounded-full border border-[#D4B783]/60 bg-[#242220] transition-transform duration-300 motion-reduce:transition-none ${isClientWork ? "translate-x-full" : ""}`} />
-          <span className={`relative grid min-h-11 place-items-center ${isClientWork ? "text-[#9CA3AF]" : "text-[#D4B783]"}`}>
+          <span className={`relative grid place-items-center p-1 ${isClientWork ? "text-[#9CA3AF]" : "text-[#D4B783]"}`}>
             Personal Projects
           </span>
-          <span className={`relative grid min-h-11 place-items-center ${isClientWork ? "text-[#D4B783]" : "text-[#9CA3AF]"}`}>
+          <span className={`relative grid place-items-center ${isClientWork ? "text-[#D4B783]" : "text-[#9CA3AF]"}`}>
             Client Work
           </span>
         </div>
