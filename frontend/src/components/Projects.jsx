@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { FaReact, FaGithub, FaCss3Alt, FaNodeJs, } from "react-icons/fa";
 import { SiTailwindcss, SiRedux, SiExpress, SiMongodb, SiJavascript, SiGooglechrome, SiWebrtc, SiSocketdotio, } from "react-icons/si";
 import { Layers, Code, Puzzle, FolderKanban, } from "lucide-react";
@@ -78,6 +79,8 @@ const technologyColors = {
 };
 
 const Projects = () => {
+  const [category, setCategory] = useState("personal");
+  const isClientWork = category === "client";
   const {
     data: response,
     isLoading,
@@ -85,7 +88,9 @@ const Projects = () => {
     refetch,
   } = useGetProjectsQuery();
 
-  const projects = response?.data ?? [];
+  const projects = (response?.data ?? []).filter(
+    (project) => (project.category ?? "personal") === category
+  );
 
   return (
     <section
@@ -101,7 +106,31 @@ const Projects = () => {
         focused on solving real-world problems and continuous learning.
       </p>
 
-      <div className="mt-16 md:mt-20 flex flex-col justify-center items-center gap-10">
+      <div className="relative mx-auto mt-8 w-full max-w-xs rounded-full border border-[#28313d] bg-[#111114] p-1 font-kosugi">
+        <input
+          type="range"
+          min="0"
+          max="1"
+          step="1"
+          value={isClientWork ? 1 : 0}
+          aria-label="Project category"
+          aria-valuetext={isClientWork ? "Client Work" : "Personal Projects"}
+          aria-controls="project-results"
+          onChange={(event) => setCategory(event.target.value === "1" ? "client" : "personal")}
+          className="peer absolute inset-1 z-10 m-0 h-[calc(100%-0.5rem)] w-[calc(100%-0.5rem)] cursor-pointer touch-pan-y appearance-none opacity-0 [&::-webkit-slider-thumb]:h-11 [&::-webkit-slider-thumb]:w-1/2 [&::-webkit-slider-thumb]:appearance-none [&::-moz-range-thumb]:h-11 [&::-moz-range-thumb]:w-1/2"
+        />
+        <div aria-hidden="true" className="relative grid grid-cols-2 rounded-full text-sm peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-[#D4B783]">
+          <span className={`absolute inset-y-0 left-0 w-1/2 rounded-full border border-[#D4B783]/60 bg-[#242220] transition-transform duration-300 motion-reduce:transition-none ${isClientWork ? "translate-x-full" : ""}`} />
+          <span className={`relative grid min-h-11 place-items-center ${isClientWork ? "text-[#9CA3AF]" : "text-[#D4B783]"}`}>
+            Personal Projects
+          </span>
+          <span className={`relative grid min-h-11 place-items-center ${isClientWork ? "text-[#D4B783]" : "text-[#9CA3AF]"}`}>
+            Client Work
+          </span>
+        </div>
+      </div>
+
+      <div id="project-results" className="mt-8 md:mt-10 flex flex-col justify-center items-center gap-10">
         {isLoading && (
           <p className="text-[#9CA3AF] text-center">
             Loading projects...
@@ -122,8 +151,8 @@ const Projects = () => {
         )}
 
         {!isLoading && !isError && projects.length === 0 && (
-          <p className="text-[#9CA3AF] text-center">
-            No projects available yet.
+          <p role="status" className="text-[#9CA3AF] text-center">
+            {isClientWork ? "No client projects to show yet." : "No projects available yet."}
           </p>
         )}
 
